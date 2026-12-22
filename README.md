@@ -68,12 +68,17 @@ nippon-system/
 │   └── requirements.txt
 ├── frontend/
 │   ├── css/
+│   │   ├── site.css         # public site
 │   │   ├── global.css
-│   │   └── central.css
+│   │   └── central.css      # admin area
 │   ├── js/
-│   │   ├── script.js
-│   │   └── central.js
+│   │   ├── site.js          # public site
+│   │   ├── pintura.js       # WebGL car paint
+│   │   ├── script.js        # login, session and theme
+│   │   └── central.js       # admin area
+│   ├── fonts/
 │   ├── img/
+│   ├── lib/                 # GSAP and Lenis
 │   ├── index.html
 │   └── central.html
 ├── .gitignore
@@ -318,8 +323,8 @@ There is no public registration flow — the first (and, for now, only) account 
 
 ## Frontend Overview
 
-- **Public site** (`index.html`): landing page with an image carousel (subtle Ken Burns zoom on the active slide), service showcase, and a scroll-spy navbar (active link updates automatically as you scroll, including a fix for the last section on the page). Includes a mobile hamburger menu below 900px, scroll-triggered reveal animations on each section, and a light/dark theme toggle (persisted for the duration of the browser tab via `sessionStorage`, always starts in dark mode on a fresh visit). A "Peça seu orçamento" button (in the navbar and in the hero) opens a form — name, CPF, phone, e-mail, address, vehicle, and desired service — that builds a pre-filled WhatsApp message and opens it in a new tab; nothing is saved to the database. There's no public sign-up anymore, only a login button for the shop's admin account.
-- **Admin area** (`central.html`): single-page app with a sidebar (Dashboard, Clients, Vehicles, Services, Status, Materials, Financial, Calendar) — views are swapped via JavaScript without page reloads. Includes CRUD for all entities, an edit/delete selection mode, detail modals, dashboard stats, a monthly/yearly delivery calendar (color-coded per client, hover preview, click-through to the service), an initial loading overlay, and disabled/spinner state on save buttons to prevent duplicate submissions. Clicking the sidebar logo returns to the public site. Shares the same theme toggle as the public site.
+- **Public site** (`index.html`, `css/site.css`, `js/site.js`): scroll-driven landing page. The opening scene is a car hood drawn in WebGL (`js/pintura.js`) that goes through washing, polishing and coating as the page scrolls, followed by services and prices, a foam/finished photo comparison and the quote form. "Pedir orçamento" first asks whether the customer brings the car or wants it picked up (the address is only required for pick-up), then builds a pre-filled WhatsApp message; nothing is saved to the database. Uses GSAP and Lenis from `lib/`, with no build step, and respects `prefers-reduced-motion`. "Acesso da equipe" in the footer opens the login for the shop's admin account.
+- **Admin area** (`central.html`): single-page app with a sidebar (Dashboard, Clients, Vehicles, Services, Status, Materials, Financial, Calendar) — views are swapped via JavaScript without page reloads. Includes CRUD for all entities, an edit/delete selection mode, detail modals, dashboard stats, a monthly/yearly delivery calendar (color-coded per client, hover preview, click-through to the service), an initial loading overlay, and disabled/spinner state on save buttons to prevent duplicate submissions. Clicking the sidebar logo returns to the public site. Has a light/dark theme toggle.
 - **Financial view**: month/year selector with revenue, expense, and profit summary cards; a Chart.js bar chart comparing revenue vs. expenses over the last 6 months (styled from the active theme's CSS variables); rankings of the biggest expenses and the highest-earning service types (all-time, not scoped to the selected month); and full CRUD for expenses using the same card-grid pattern as the rest of the admin area. All calculations run client-side over data already fetched (no dedicated reporting endpoints) — a deliberate trade-off, fine at this shop's scale, though a larger system would push the aggregation into SQL instead.
 
 ---

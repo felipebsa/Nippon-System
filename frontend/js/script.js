@@ -1,65 +1,14 @@
-// Config
+// compartilhado entre o site (login) e o painel (tema e sessão)
 const API_URL = "https://nippon-detail-production.up.railway.app";
-const AUTOPLAY_MS = 5000;
-
-// Carrossel
-const slides = document.querySelectorAll(".hero-slide");
-const dotsContainer = document.getElementById("hero-dots");
-const totalSlides = slides.length;
-let indiceAtual = 0;
-let autoplayTimer = null;
-
-// cria as bolinhas dinamicamente, uma pra cada slide
-function criarDots() {
-  dotsContainer.innerHTML = "";
-  for (let i = 0; i < totalSlides; i++) {
-    const dot = document.createElement("div");
-    dot.className = "hero-dot" + (i === 0 ? " active" : "");
-    dot.onclick = () => irParaSlide(i);
-    dotsContainer.appendChild(dot);
-  }
-}
-
-function atualizarSlides() {
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("active", i === indiceAtual);
-  });
-  document.querySelectorAll(".hero-dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === indiceAtual);
-  });
-}
-
-function irParaSlide(i) {
-  indiceAtual = i;
-  atualizarSlides();
-  resetarAutoplay();
-}
-
-function iniciarAutoplay() {
-  autoplayTimer = setInterval(() => {
-    indiceAtual = (indiceAtual + 1) % totalSlides;
-    atualizarSlides();
-  }, AUTOPLAY_MS);
-}
-
-function resetarAutoplay() {
-  clearInterval(autoplayTimer);
-  iniciarAutoplay();
-}
-
-if (dotsContainer) {
-  criarDots();
-  iniciarAutoplay();
-}
 
 // Modais - login / cadastro
 function abrirModalLogin() {
-  document.getElementById("modal-login").classList.add("show");
+  document.getElementById("modal-login").showModal();
   limparErros();
 }
 
 function fecharModalLogin() {
-  document.getElementById("modal-login").classList.remove("show");
+  document.getElementById("modal-login").close();
 }
 
 function limparErros() {
@@ -70,142 +19,6 @@ function mostrarErro(elId, mensagem) {
   const el = document.getElementById(elId);
   el.textContent = mensagem;
   el.classList.add("show");
-}
-
-// Máscaras de input (mesmas do central.js, reaproveitadas aqui pro formulário público)
-function mascararCPF(valor) {
-  return valor
-    .replace(/\D/g, "")
-    .slice(0, 11)
-    .replace(/(\d{3})(\d)/, "$1.$2")
-    .replace(/(\d{3})(\d)/, "$1.$2")
-    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
-}
-
-function mascararTelefone(valor) {
-  return valor
-    .replace(/\D/g, "")
-    .slice(0, 11)
-    .replace(/(\d{2})(\d)/, "($1) $2")
-    .replace(/(\d{5})(\d{1,4})$/, "$1-$2");
-}
-
-function mascararPlaca(valor) {
-  let v = valor.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 7);
-  if (/^[A-Z]{3}[0-9]{4}$/.test(v)) {
-    return v.replace(/^([A-Z]{3})([0-9]{4})$/, "$1-$2");
-  }
-  return v;
-}
-
-// Formulário de orçamento → WhatsApp
-// não cadastra nada no banco - só monta a mensagem e abre o WhatsApp do Jeff
-const CATALOGO_SERVICOS_ORCAMENTO = [
-  "Lavagem Simples",
-  "Lavagem Detalhada",
-  "Polimento Técnico",
-  "Polimento Comercial",
-  "Vitrificação",
-  "Higienização Interna",
-  "Revitalização de Faróis",
-  "Lavagem de Motor",
-  "Insulfilm",
-  "Customizações",
-];
-
-function popularServicosOrcamento() {
-  const select = document.getElementById("orc-servico");
-  if (!select) return; // esse formulário só existe no index.html
-  CATALOGO_SERVICOS_ORCAMENTO.forEach((titulo) => {
-    const opt = document.createElement("option");
-    opt.value = titulo;
-    opt.textContent = titulo;
-    select.appendChild(opt);
-  });
-}
-
-// fecha modal genérico por id (usado pela tela de escolha do orçamento)
-function fecharModal(id) {
-  document.getElementById(id).classList.remove("show");
-}
-
-let tipoOrcamentoAtual = "levar"; // "levar" | "buscar"
-
-function abrirModalOrcamento() {
-  document.getElementById("modal-orcamento-escolha").classList.add("show");
-}
-
-function escolherTipoOrcamento(tipo) {
-  tipoOrcamentoAtual = tipo;
-  document.getElementById("modal-orcamento-escolha").classList.remove("show");
-
-  const grupoEndereco = document.getElementById("orc-endereco-group");
-  const titulo = document.getElementById("orc-modal-titulo");
-
-  if (tipo === "buscar") {
-    grupoEndereco.style.display = "";
-    titulo.innerHTML = 'Buscar meu <span>carro</span>';
-  } else {
-    grupoEndereco.style.display = "none";
-    titulo.innerHTML = 'Vou levar meu <span>carro</span>';
-  }
-
-  document.getElementById("orc-error").classList.remove("show");
-  document.getElementById("modal-orcamento").classList.add("show");
-}
-
-function fecharModalOrcamento() {
-  document.getElementById("modal-orcamento").classList.remove("show");
-}
-
-function enviarOrcamentoWhatsapp() {
-  const nome = document.getElementById("orc-nome").value.trim();
-  const cpf = document.getElementById("orc-cpf").value.trim();
-  const telefone = document.getElementById("orc-telefone").value.trim();
-  const email = document.getElementById("orc-email").value.trim();
-  const endereco = document.getElementById("orc-endereco").value.trim();
-  const modelo = document.getElementById("orc-modelo").value.trim();
-  const placa = document.getElementById("orc-placa").value.trim();
-  const servico = document.getElementById("orc-servico").value;
-  const horarioRaw = document.getElementById("orc-horario").value;
-
-  const obrigatorios = [nome, telefone, modelo, placa, servico, horarioRaw];
-  if (tipoOrcamentoAtual === "buscar") obrigatorios.push(endereco);
-
-  if (obrigatorios.some((campo) => !campo)) {
-    mostrarErro("orc-error", "Preencha todos os campos obrigatórios (*) antes de continuar.");
-    return;
-  }
-
-  const horarioFmt = new Date(horarioRaw).toLocaleString("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-  });
-
-  const introducao =
-    tipoOrcamentoAtual === "buscar"
-      ? "Olá! Gostaria de um orçamento e preciso que busquem meu carro."
-      : "Olá! Gostaria de um orçamento na Nippon Detail. Vou levar meu carro até a loja.";
-
-  let mensagem =
-    `${introducao}\n\n` +
-    `*Nome:* ${nome}\n` +
-    (cpf ? `*CPF:* ${cpf}\n` : "") +
-    `*Telefone:* ${telefone}\n` +
-    (email ? `*E-mail:* ${email}\n` : "");
-
-  if (tipoOrcamentoAtual === "buscar") {
-    mensagem += `*Endereço:* ${endereco}\n`;
-  }
-
-  mensagem +=
-    `\n*Veículo:* ${modelo} — Placa ${placa}\n` +
-    `*Serviço desejado:* ${servico}\n` +
-    `*Data/horário:* ${horarioFmt}`;
-
-  const url = `https://wa.me/5511996968893?text=${encodeURIComponent(mensagem)}`;
-  window.open(url, "_blank");
-  fecharModalOrcamento();
 }
 
 // fecha modal clicando fora da caixa
@@ -269,27 +82,6 @@ function irParaCentral() {
   window.location.href = "central.html";
 }
 
-// Checagem de login ao carregar a página
-function checarLogin() {
-  const token = localStorage.getItem("nippon_token");
-  const username = localStorage.getItem("nippon_username");
-
-  const authBox = document.getElementById("navbar-auth");
-  const userBox = document.getElementById("navbar-user");
-
-  // essa lógica só existe na navbar pública (index.html) - central.html não tem esses elementos
-  if (!authBox || !userBox) return;
-
-  if (token) {
-    authBox.style.display = "none";
-    userBox.style.display = "flex";
-    document.getElementById("navbar-username").textContent = username || "Admin";
-  } else {
-    authBox.style.display = "flex";
-    userBox.style.display = "none";
-  }
-}
-
 // Tema (claro/escuro) - persiste durante a aba aberta (sessionStorage),
 // mas nunca "pra sempre": fechar a aba/navegador reseta pro escuro de novo
 function alternarTema() {
@@ -314,82 +106,4 @@ function atualizarIconeTema() {
   icon.className = claro ? "ti ti-moon" : "ti ti-sun";
 }
 
-// Menu mobile (hambúrguer)
-function alternarMenuMobile() {
-  const menu = document.getElementById("navbar-mobile-menu");
-  const icon = document.getElementById("menu-hamburguer-icon");
-  if (!menu) return;
-  const aberto = menu.classList.toggle("aberto");
-  if (icon) icon.className = aberto ? "ti ti-x" : "ti ti-menu-2";
-}
-
-function fecharMenuMobile() {
-  const menu = document.getElementById("navbar-mobile-menu");
-  const icon = document.getElementById("menu-hamburguer-icon");
-  if (!menu) return;
-  menu.classList.remove("aberto");
-  if (icon) icon.className = "ti ti-menu-2";
-}
-
-// Scrollspy - atualiza qual link do menu fica "ativo" conforme rola a página
-function inicializarScrollspy() {
-  const secoes = document.querySelectorAll("section[id]");
-  const links = document.querySelectorAll(".navbar-menu a, .navbar-mobile-menu a");
-  if (!secoes.length || !links.length) return; // essa navbar só existe no index.html
-
-  function atualizarLinkAtivo() {
-    // soma a altura da navbar fixa (88px) + uma folga, pra trocar um pouco antes de a seção
-    // encostar no topo (senão o link troca só quando a seção já tá quase saindo de vista)
-    const posicaoAtual = window.scrollY + 88 + 40;
-    let idAtual = secoes[0].id;
-
-    secoes.forEach((secao) => {
-      if (secao.offsetTop <= posicaoAtual) {
-        idAtual = secao.id;
-      }
-    });
-
-    // se a última seção for mais baixa que a tela, a conta acima nunca "alcança" ela
-    // (o navegador não deixa rolar além do necessário) - então força manualmente
-    // quando o usuário já está no fim da página, não importa o cálculo de offsetTop
-    const chegouNoFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    if (chegouNoFim) {
-      idAtual = secoes[secoes.length - 1].id;
-    }
-
-    links.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href") === `#${idAtual}`);
-    });
-  }
-
-  window.addEventListener("scroll", atualizarLinkAtivo);
-  atualizarLinkAtivo(); // roda uma vez já na carga (ex: se a página abrir com scroll restaurado)
-}
-
-// Animação de entrada ao rolar
-// toca só na primeira vez que cada seção aparece na tela; não repete
-// até a página ser recarregada (o "reset" natural é o F5, não precisa salvar em lugar nenhum)
-function inicializarAnimacaoEntrada() {
-  const alvos = document.querySelectorAll(".reveal-esquerda, .reveal-direita");
-  if (!alvos.length) return;
-
-  const observer = new IntersectionObserver(
-    (entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("revelado");
-          observer.unobserve(entrada.target); // já revelou, não precisa mais observar
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  alvos.forEach((el) => observer.observe(el));
-}
-
-checarLogin();
 aplicarTemaSalvo();
-inicializarScrollspy();
-inicializarAnimacaoEntrada();
-popularServicosOrcamento();
