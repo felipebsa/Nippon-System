@@ -110,6 +110,11 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:560px){#par button+button i{display:none}#cores legend{float:none;display:none}.jo{grid-template-columns:1fr;gap:12px}#janela{padding:14px}.jt{margin-bottom:14px}.jo button{padding:16px 18px;gap:4px}.jo svg{height:92px;margin-bottom:4px}.jo small{font-size:16px}.jo em{margin-top:8px;min-height:46px}.jx{width:46px;height:46px}.resto{gap:16px 10px}.resto label:has(#servico),.resto label:has(#quando){grid-column:1/-1}form input,form select{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* celular baixo e celular deitado */
+@media(max-width:900px) and (max-height:700px){.abre{background:linear-gradient(#0000 22%,#000c 62%)}.abre h1{font-size:36px}.pe{gap:16px;margin-top:16px}.pe p{font-size:16px}}
+@media(max-height:500px){.abre h1{font-size:38px;max-width:none}.pe{margin-top:14px}.pe p{font-size:16px}
+ .etapa{padding:14px 20px;bottom:12px}.etapa h2{font-size:25px;margin-bottom:6px}.etapa p{font-size:15px;line-height:1.4}.etapa label{margin-top:8px}.etapa input{height:36px}.etapa dl{margin-top:8px;padding-top:8px;gap:2px 16px}}
+
 /* acesso da equipe */
 #modal-login{border:0;padding:32px;margin:auto;width:min(440px,100% - 32px);background:var(--parede);color:#fff}#modal-login::backdrop{background:#0e0f11eb}
 #modal-login .jt{margin-bottom:26px}#modal-login .jt h2{font-size:34px}#modal-login .b{background:var(--verm);color:#fff;justify-content:center}#modal-login .b:hover{background:#fff;color:var(--preto)}
