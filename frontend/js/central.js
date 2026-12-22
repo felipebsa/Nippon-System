@@ -2,7 +2,7 @@
 (function checarAcesso() {
   const token = localStorage.getItem("nippon_token");
   if (!token) {
-    window.location.href = "index.html";
+    window.location.href = "index.html#entrar";
   }
 })();
 
@@ -21,7 +21,7 @@ function tratarRespostaAuth(resp) {
   if (resp.status === 401) {
     localStorage.removeItem("nippon_token");
     localStorage.removeItem("nippon_username");
-    window.location.href = "index.html";
+    window.location.href = "index.html#entrar";
     return true;
   }
   return false;

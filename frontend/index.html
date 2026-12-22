@@ -1,406 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nippon Detail — Estética Automotiva Premium</title>
-  <link rel="icon" type="image/png" href="../img/logo-flutuante.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/global.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.35.0/dist/tabler-icons.min.css" />
-</head>
-<body>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nippon Detail, estética automotiva em Várzea Paulista</title>
+<meta name="description" content="Lavagem, polimento, vitrificação e película em Várzea Paulista, com hora marcada. Veja os preços e peça seu orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#0e0f11">
+<link rel="icon" type="image/png" href="img/logo-flutuante.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header><a class="logo" href="#topo"><img src="img/site/logo-contorno.svg" width="532" height="357" alt="Nippon Detail"></a><nav><a href="#servicos">Serviços</a><a class="b" href="#orcamento">Pedir orçamento</a></nav></header>
 
-  <!-- NAVBAR PÚBLICA -->
-  <nav class="navbar">
-    <div class="navbar-spacer"></div>
+<main id="topo">
+<section class="palco" aria-label="Do carro sujo ao carro vitrificado"><div class="fixo">
+  <canvas aria-label="Capô de carro refletindo a luminária hexagonal da oficina" role="img"></canvas>
+  <div class="abre"><h1>O brilho aparece no reflexo</h1><div class="pe">
+    <p>Estética automotiva em Várzea Paulista. Lavagem, polimento, vitrificação e película, com hora marcada.</p>
+    <div class="ac"><fieldset id="cores"><legend>Cor do seu carro</legend></fieldset><a class="b" href="#orcamento">Pedir orçamento</a></div></div></div>
+  <article class="etapa"><h2>Lavagem</h2><p>A espuma solta a sujeira antes de qualquer pano encostar na pintura.</p><dl><dt>Simples, a partir de</dt><dd>R$ 60</dd><dt>Detalhada, a partir de</dt><dd>R$ 150</dd></dl></article>
+  <article class="etapa"><h2>Polimento</h2><p>Do lado direito da fita, riscos embaçam a luz. Do esquerdo, a mesma pintura já corrigida.</p><label for="fita">Arraste a fita</label><input id="fita" type="range" min="-95" max="95" value="12"><dl><dt>Comercial, a partir de</dt><dd>R$ 600</dd><dt>Técnico, a partir de</dt><dd>R$ 1.500</dd></dl></article>
+  <article class="etapa"><h2>Vitrificação</h2><p>Com a proteção aplicada, a água não espalha. Ela junta em gotas e escorre.</p><dl><dt>A partir de</dt><dd>R$ 800</dd></dl></article>
+</div></section>
 
-    <ul class="navbar-menu">
-      <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#contato">Contato</a></li>
-      <li><a href="#" class="navbar-cta" onclick="abrirModalOrcamento(); return false;">Peça seu orçamento</a></li>
-    </ul>
+<section class="serv" id="servicos"><div class="w"><h2>Serviços e preços</h2><ul class="lista" id="lista"></ul></div></section>
 
-    <div class="navbar-right">
-      <button class="menu-hamburguer" id="menu-hamburguer" onclick="alternarMenuMobile()" title="Menu">
-        <i class="ti ti-menu-2" id="menu-hamburguer-icon"></i>
-      </button>
+<section class="ad"><div class="w"><div class="cab"><h2>Da espuma ao pronto</h2><div id="par" role="group" aria-label="Escolha o carro"></div></div></div><div class="w"><figure id="ad"><img class="b2" alt=""><img class="a" alt=""><input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar o carro na espuma e pronto"><span class="e">Na espuma</span><span class="p">Pronto</span></figure></div></section>
 
-      <button class="theme-toggle" id="theme-toggle" onclick="alternarTema()" title="Alternar tema">
-        <i class="ti ti-sun" id="theme-toggle-icon"></i>
-      </button>
+<section class="carro"><img src="img/site/eclipse-rua.webp" alt="Mitsubishi Eclipse vermelho na rua ao pôr do sol" loading="lazy"><div><section><h2>Mitsubishi Eclipse</h2><p>Depois do polimento, a luminária da oficina aparece inteira no capô.</p></section><img src="img/site/eclipse.webp" alt="O mesmo Eclipse na oficina, com os hexágonos de LED refletidos no capô" loading="lazy"></div></section>
 
-      <div class="navbar-auth" id="navbar-auth">
-        <button class="btn-auth solid" onclick="abrirModalLogin()">Entrar</button>
-      </div>
+<section class="orc" id="orcamento"><div class="w"><div><h2>Conte qual é o carro</h2><address>Rua Manoel Gonçalves, 195<br>Jardim Primavera, Várzea Paulista<br>WhatsApp <a href="https://wa.me/5511996968893" target="_blank" rel="noopener">(11) 99696-8893</a><br>Instagram <a href="https://www.instagram.com/nippon_detail/" target="_blank" rel="noopener">@nippon_detail</a></address></div>
+<form id="form" novalidate>
+<div class="chama" id="chama"><p>Leve o carro até a loja ou peça para a equipe buscar. Você escolhe antes de preencher.</p><button type="button" class="b" data-janela>Preencher o pedido</button></div>
+<div class="como" id="como" tabindex="-1" hidden><b></b><button type="button" class="b" data-janela>Trocar</button></div>
+<div class="resto" id="resto" hidden>
+<label class="t2" id="cend">Endereço para buscar<input id="endereco" autocomplete="street-address" placeholder="Rua, número, bairro e cidade"><small>A equipe confirma pelo WhatsApp se atende a sua região.</small></label>
+<label>Seu nome<input id="nome" autocomplete="name"></label><label>Telefone<input id="telefone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="15"></label>
+<label>Modelo do carro<input id="modelo" placeholder="Ex.: Onix 2020"></label><label>Placa<input id="placa" autocapitalize="characters" autocomplete="off" placeholder="ABC1D23" maxlength="8"></label>
+<label>Serviço<select id="servico"></select></label><label>Dia e horário<input id="quando" type="datetime-local"></label>
+<p class="erro t2" id="erro" role="alert"></p>
+<a class="b t2" id="zap" href="https://wa.me/5511996968893" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.67.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413z"/></svg>Enviar pelo WhatsApp</a></div></form></div></section>
 
-      <div class="navbar-user" id="navbar-user" onclick="irParaCentral()">
-        <i class="ti ti-user-circle"></i>
-        <span id="navbar-username">Admin</span>
-      </div>
-    </div>
-  </nav>
-
-  <!-- MENU MOBILE (some/aparece com o hambúrguer, só existe visualmente abaixo de 900px) -->
-  <div class="navbar-mobile-menu" id="navbar-mobile-menu">
-    <a href="#home" onclick="fecharMenuMobile()">Home</a>
-    <a href="#sobre" onclick="fecharMenuMobile()">Sobre</a>
-    <a href="#servicos" onclick="fecharMenuMobile()">Serviços</a>
-    <a href="#contato" onclick="fecharMenuMobile()">Contato</a>
-    <a href="#" class="navbar-cta" onclick="fecharMenuMobile(); abrirModalOrcamento(); return false;">Peça seu orçamento</a>
-  </div>
-
-  <!-- HERO / CARROSSEL -->
-  <section class="hero" id="home">
-    <img src="../img/logo-flutuante.png" alt="Nippon Detail" class="hero-brand" />
-
-    <div class="hero-slides" id="hero-slides">
-      <div class="hero-slide active"><img src="../img/carro-01.jpg" alt="Serviço Nippon Detail 1" /></div>
-      <div class="hero-slide"><img src="../img/carro-02.jpg" alt="Serviço Nippon Detail 2" /></div>
-      <div class="hero-slide"><img src="../img/carro-03.jpg" alt="Serviço Nippon Detail 3" /></div>
-      <div class="hero-slide"><img src="../img/carro-04.jpg" alt="Serviço Nippon Detail 4" /></div>
-      <div class="hero-slide"><img src="../img/carro-05.jpg" alt="Serviço Nippon Detail 5" /></div>
-      <div class="hero-slide"><img src="../img/carro-06.jpg" alt="Serviço Nippon Detail 6" /></div>
-    </div>
-
-    <!-- vídeo do hero no celular (efeitos.js) -->
-    <video class="hero-video" id="hero-video" data-src="../img/hero-mobile.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <span class="hero-selo">Estética automotiva premium</span>
-      <h1>Proteção e brilho<br>inigualável para <span>seu veículo</span></h1>
-      <p>Proteção veicular, estética automotiva premium, PPF, vitrificação.</p>
-      <div class="hero-acoes">
-        <button class="hero-cta" onclick="abrirModalOrcamento()">
-          Solicitar orçamento personalizado <i class="ti ti-arrow-right"></i>
-        </button>
-        <a href="#servicos" class="btn-vidro">Ver serviços</a>
-      </div>
-      <div class="hero-badges">
-        <div class="hero-badge"><span class="hero-badge-icon"><i class="ti ti-star-filled"></i></span> Reconhecimento 5 Estrelas no Google</div>
-        <div class="hero-badge"><span class="hero-badge-icon"><i class="ti ti-shield-check"></i></span> Garantia de Qualidade e Satisfação</div>
-      </div>
-    </div>
-
-    <div class="hero-dots" id="hero-dots"></div>
-  </section>
-
-  <!-- placeholder das próximas seções -->
-  <section id="sobre" class="about-section reveal-esquerda">
-    <div class="about-grid">
-      <div class="about-text">
-        <span class="services-eyebrow">私たちについて · Sobre</span>
-        <h2>A <span>Nippon Detail</span></h2>
-        <p>
-          A Nippon Detail nasceu da paixão por carros bem cuidados e do compromisso com resultado de verdade.
-          Somos uma equipe enxuta e dedicada — cuidamos de cada detalhe pessoalmente, do primeiro contato até a entrega do seu veículo.
-        </p>
-        <!-- TODO: adicionar aqui a história de origem contada pelo Jeff -->
-
-        <div class="about-item">
-          <div class="about-item-icon"><i class="ti ti-award"></i></div>
-          <div>
-            <h4>Marcas de alta performance</h4>
-            <p>Trabalhamos com as melhores marcas do mercado: <strong>DUB Boyz, Vonixx, Protelim e Lincoln</strong>.</p>
-          </div>
-        </div>
-
-        <div class="about-item">
-          <div class="about-item-icon"><i class="ti ti-truck-delivery"></i></div>
-          <div>
-            <h4>Buscamos e levamos seu carro</h4>
-            <p>Sistema de leva e traz para sua comodidade. <!-- TODO: confirmar raio de atendimento com o Jeff --> Consulte disponibilidade para sua região.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-foto">
-        <img src="../img/loja.jpg" alt="Fachada da Nippon Detail" loading="lazy" />
-      </div>
-
-      <div class="about-stats">
-        <div class="about-stat-card">
-          <div class="about-stat-num" id="about-contador-carros">200+</div>
-          <div class="about-stat-label">Carros atendidos</div>
-        </div>
-        <div class="about-stat-card">
-          <div class="about-stat-num"><i class="ti ti-star-filled"></i> 5.0</div>
-          <div class="about-stat-label">Avaliação no Google</div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="servicos" class="services-section reveal-direita">
-    <div class="services-header">
-      <span class="services-eyebrow">サービス · Serviços</span>
-      <h2>Nossos <span>Serviços</span></h2>
-    </div>
-
-    <div class="services-grid">
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-droplet"></i></div>
-        <div class="service-info">
-          <h3>Lavagem Simples</h3>
-          <p>Lavagem externa completa. Remoção de sujeiras leves.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 60,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-car-suv"></i></div>
-        <div class="service-info">
-          <h3>Lavagem Detalhada</h3>
-          <p>Lavagem completa com produtos premium, limpeza de rodas e pneus.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 150,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-brush"></i></div>
-        <div class="service-info">
-          <h3>Polimento Técnico</h3>
-          <p>Correção de verniz, remoção de riscos e marcas de uso.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 1.500,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-sparkles"></i></div>
-        <div class="service-info">
-          <h3>Polimento Comercial</h3>
-          <p>Polimento para realce de brilho e remoção de micro riscos.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 600,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-shield-check"></i></div>
-        <div class="service-info">
-          <h3>Vitrificação</h3>
-          <p>Proteção de pintura com alta durabilidade e efeito hidrofóbico.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 800,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-armchair-2"></i></div>
-        <div class="service-info">
-          <h3>Higienização Interna</h3>
-          <p>Limpeza completa de bancos, carpetes, forro de teto e painéis.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 200,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-bulb"></i></div>
-        <div class="service-info">
-          <h3>Revitalização de Faróis</h3>
-          <p>Restauração da transparência e brilho dos faróis.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 150,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-engine"></i></div>
-        <div class="service-info">
-          <h3>Lavagem de Motor</h3>
-          <p>Limpeza completa do motor com produtos específicos.</p>
-        </div>
-        <div class="service-price"><span>A partir de</span>R$ 150,00</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-window"></i></div>
-        <div class="service-info">
-          <h3>Insulfilm</h3>
-          <p>Películas automotivas de alta qualidade, proteção e privacidade.</p>
-        </div>
-        <div class="service-price consulte">Consulte valores</div>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon"><i class="ti ti-car"></i></div>
-        <div class="service-info">
-          <h3>Customizações</h3>
-          <p>Películas, envelopamentos, blackout, detalhes e muito mais.</p>
-        </div>
-        <div class="service-price consulte">Consulte valores</div>
-      </div>
-
-    </div>
-
-    <div class="services-footer">
-      <i class="ti ti-calendar-event"></i> Atendimento com hora marcada — buscamos e levamos o carro
-    </div>
-  </section>
-  <section id="contato" class="contact-section reveal-esquerda">
-    <div class="services-header">
-      <span class="services-eyebrow">連絡 · Contato</span>
-      <h2>Fale com a <span>Nippon Detail</span></h2>
-    </div>
-
-    <div class="contato-acoes">
-      <button class="btn-brilho" onclick="abrirModalOrcamento()">Peça seu orçamento <i class="ti ti-arrow-right"></i></button>
-      <a href="https://wa.me/5511996968893" target="_blank" class="btn-vidro"><i class="ti ti-brand-whatsapp"></i> Chamar no WhatsApp</a>
-    </div>
-
-    <div class="contact-grid">
-      <a href="https://wa.me/5511996968893" target="_blank" class="contact-card">
-        <div class="service-icon"><i class="ti ti-brand-whatsapp"></i></div>
-        <h4>WhatsApp</h4>
-        <p>(11) 99696-8893</p>
-      </a>
-
-      <a href="mailto:nippon.detail@gmail.com" class="contact-card">
-        <div class="service-icon"><i class="ti ti-mail"></i></div>
-        <h4>E-mail</h4>
-        <p>nippon.detail@gmail.com</p>
-      </a>
-
-      <a href="https://www.google.com/maps?q=Nippon+Detail+-+R.+Manoel+Gon%C3%A7alves,+195+-+Jardim+Primavera,+V%C3%A1rzea+Paulista+-+SP,+13220-209&ftid=0x94cf21b8ab14ba53:0x81939aeda423781a" target="_blank" class="contact-card">
-        <div class="service-icon"><i class="ti ti-map-pin"></i></div>
-        <h4>Endereço</h4>
-        <p>Rua Manoel Gonçalves, nº 195<br>Jardim Primavera, Várzea Paulista - SP</p>
-      </a>
-
-      <a href="https://instagram.com/nippon_detail" target="_blank" class="contact-card">
-        <div class="service-icon"><i class="ti ti-brand-instagram"></i></div>
-        <h4>Instagram</h4>
-        <p>@nippon_detail</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- MODAL LOGIN -->
-  <div class="modal-overlay" id="modal-login">
-    <div class="modal">
-      <div class="modal-header">
-        <span class="modal-title">Entrar <span>·</span> Nippon Detail</span>
-        <button class="modal-close" onclick="fecharModalLogin()"><i class="ti ti-x"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-error" id="login-error"></div>
-        <div class="form-group">
-          <label class="form-label">Usuário</label>
-          <input class="form-input" type="text" id="login-username" placeholder="Seu usuário" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Senha</label>
-          <input class="form-input" type="password" id="login-password" placeholder="Sua senha" />
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-red" style="justify-content:center;" onclick="fazerLogin()"><i class="ti ti-login"></i> Entrar</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ESCOLHA DO TIPO DE ORÇAMENTO -->
-  <div class="modal-overlay" id="modal-orcamento-escolha">
-    <div class="modal modal-escolha">
-      <div class="modal-header">
-        <span class="modal-title">Como podemos <span>te ajudar?</span></span>
-        <button class="modal-close" onclick="fecharModal('modal-orcamento-escolha')"><i class="ti ti-x"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="escolha-cards">
-          <div class="escolha-card" onclick="escolherTipoOrcamento('levar')">
-            <div class="escolha-card-icon"><i class="ti ti-car"></i></div>
-            <h4>Vou levar meu carro</h4>
-            <p>Você mesmo leva o veículo até a Nippon Detail</p>
-          </div>
-          <div class="escolha-card" onclick="escolherTipoOrcamento('buscar')">
-            <div class="escolha-card-icon"><i class="ti ti-truck-delivery"></i></div>
-            <h4>Quero que busquem meu carro</h4>
-            <p>Sistema de leva e traz até o seu endereço</p>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer" style="flex-direction: row; justify-content: space-between;">
-        <button class="btn-outline" onclick="fecharModal('modal-orcamento-escolha')">Voltar</button>
-        <a href="https://wa.me/5511996968893" target="_blank" class="btn-whatsapp-direto">
-          <i class="ti ti-brand-whatsapp"></i> Chamar no WhatsApp</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ORÇAMENTO PERSONALIZADO -->
-  <div class="modal-overlay" id="modal-orcamento">
-    <div class="modal">
-      <div class="modal-header">
-        <span class="modal-title" id="orc-modal-titulo">Peça seu <span>orçamento</span></span>
-        <button class="modal-close" onclick="fecharModalOrcamento()"><i class="ti ti-x"></i></button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-error" id="orc-error"></div>
-
-        <div class="form-group">
-          <label class="form-label">Nome completo <span class="obrigatorio">*</span></label>
-          <input class="form-input" type="text" id="orc-nome" placeholder="Seu nome completo" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">CPF</label>
-            <input class="form-input" type="text" id="orc-cpf" placeholder="000.000.000-00 (opcional)" maxlength="14" oninput="this.value = mascararCPF(this.value)" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Telefone <span class="obrigatorio">*</span></label>
-            <input class="form-input" type="text" id="orc-telefone" placeholder="(11) 90000-0000" maxlength="15" oninput="this.value = mascararTelefone(this.value)" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">E-mail</label>
-          <input class="form-input" type="email" id="orc-email" placeholder="seu@email.com (opcional)" />
-        </div>
-
-        <div class="form-group" id="orc-endereco-group">
-          <label class="form-label">Endereço <span class="obrigatorio">*</span></label>
-          <input class="form-input" type="text" id="orc-endereco" placeholder="Rua, número, bairro, cidade" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Modelo do veículo <span class="obrigatorio">*</span></label>
-            <input class="form-input" type="text" id="orc-modelo" placeholder="Ex: Onix" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Placa <span class="obrigatorio">*</span></label>
-            <input class="form-input" type="text" id="orc-placa" placeholder="ABC-1234" maxlength="8" oninput="this.value = mascararPlaca(this.value)" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Serviço desejado <span class="obrigatorio">*</span></label>
-            <select class="form-select" id="orc-servico">
-              <option value="">Selecione um serviço</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Data e horário <span class="obrigatorio">*</span></label>
-            <input class="form-input" type="datetime-local" id="orc-horario" />
-          </div>
-        </div>
-
-        <p class="form-legenda"><span class="obrigatorio">*</span> campo obrigatório</p>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-red" style="justify-content:center;" onclick="enviarOrcamentoWhatsapp()">
-          <i class="ti ti-brand-whatsapp"></i> Enviar no WhatsApp</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="../js/script.js"></script>
-  <script src="../js/efeitos.js"></script>
-</body>
-</html>
+<footer><div class="w"><img src="img/site/logo.svg" alt="Nippon Detail" loading="lazy"><p>Rua Manoel Gonçalves, 195, Várzea Paulista</p><button type="button" id="equipe">Acesso da equipe</button></div></footer>
+</main>
+<dialog id="janela" aria-labelledby="jtit"><div class="jt"><h2 id="jtit" tabindex="-1" autofocus>Como o carro chega na Nippon?</h2><button type="button" class="jx" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+<div class="jo"><button type="button" data-modo="levar"><svg viewBox="0 0 360 124" aria-hidden="true"><path d="M4 114h352"/><path d="M168 114V34l84-24 84 24v80M188 114V50h128v64M188 62h128"/><g class="vai"><path d="M70 100h-12v-17q0-6 8-8l18-4 19-19q4-4 10-4h36q6 0 10 4l17 19 17 4q8 2 8 9v16h-12M96 100h52"/><path d="M86 71h76M124 48v23"/><circle cx="83" cy="101" r="12"/><circle cx="161" cy="101" r="12"/></g></svg><b>Eu levo o carro</b><small>Até a loja, em Várzea Paulista</small><em>Vou levar</em></button>
+<button type="button" data-modo="buscar"><svg viewBox="0 0 360 124" aria-hidden="true"><path d="M4 114h352"/><path d="M226 114V58l52-40 52 40v56M264 114V80h28v34"/><g class="pino"><path d="M196 62s17-15 17-29a17 17 0 1 0-34 0c0 14 17 29 17 29z"/><circle cx="196" cy="32" r="6"/></g><g class="vai"><path d="M52 100h-12v-17q0-6 8-8l18-4 19-19q4-4 10-4h36q6 0 10 4l17 19 17 4q8 2 8 9v16h-12M78 100h52"/><path d="M68 71h76M106 48v23"/><circle cx="65" cy="101" r="12"/><circle cx="143" cy="101" r="12"/></g></svg><b>Busquem meu carro</b><small>A equipe busca e devolve no seu endereço</small><em>Quero que busquem</em></button></div></dialog>
+<dialog id="modal-login" aria-labelledby="ltit"><div class="jt"><h2 id="ltit">Acesso da equipe</h2><button type="button" class="jx" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+<form id="login"><label>Usuário<input id="login-username" autofocus autocomplete="username" autocapitalize="none"></label><label>Senha<input id="login-password" type="password" autocomplete="current-password"></label>
+<p class="modal-error" id="login-error" role="alert"></p><button class="b">Entrar</button></form></dialog>
+<script src="lib/gsap.min.js"></script><script src="lib/ScrollTrigger.min.js"></script><script src="lib/lenis.min.js"></script>
+<script src="js/script.js"></script><script type="module" src="js/site.js"></script>
+</body></html>
