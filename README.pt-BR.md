@@ -12,6 +12,16 @@ O Nippon Detail & Custom é um sistema pra cuidar do dia a dia de uma estética 
 
 **Notas de desenvolvimento:** o backend (modelos, schemas, rotas, autenticação, banco) foi feito inteiro por mim. O frontend (HTML/CSS/JS) foi feito com ajuda de IA (Claude), a partir das minhas referências de layout, das regras do negócio e das minhas decisões de design.
 
+## Telas
+
+Estas são as páginas públicas. O painel não aparece porque guarda dados de clientes reais.
+
+![Abertura do site público](.github/assets/screenshots/site.jpg)
+
+| Serviços em um capô feito em WebGL | Comparação de antes e depois |
+|---|---|
+| ![Serviços em um capô feito em WebGL](.github/assets/screenshots/coating.jpg) | ![Comparação de antes e depois](.github/assets/screenshots/before-after.jpg) |
+
 ## Funcionalidades
 
 - Autenticação JWT

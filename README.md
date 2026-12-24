@@ -12,6 +12,16 @@ Nippon Detail & Custom is a system built to manage the day-to-day operations of 
 
 **Development notes:** the backend (models, schemas, routes, auth, database) was built entirely by me. The frontend (HTML/CSS/JS) was built with AI assistance (Claude), based on my own layout references, business requirements, and design decisions.
 
+## Screenshots
+
+The site is in Portuguese. These are the public pages. The admin area is not shown because it holds data from real clients.
+
+![Opening of the public site](.github/assets/screenshots/site.jpg)
+
+| Services on a WebGL car hood | Before and after comparison |
+|---|---|
+| ![Services on a WebGL car hood](.github/assets/screenshots/coating.jpg) | ![Before and after comparison](.github/assets/screenshots/before-after.jpg) |
+
 ## Features
 
 - JWT Authentication
