@@ -42,7 +42,9 @@ async function realizarLogin(username, password, elIdErro) {
   });
 
   if (!resp.ok) {
-    mostrarErro(elIdErro, "Usuário ou senha incorretos.");
+    // 429 = tentativas demais: a API diz quanto falta para tentar de novo
+    const erro = resp.status === 429 ? await resp.json().catch(() => ({})) : {};
+    mostrarErro(elIdErro, erro.detail || "Usuário ou senha incorretos.");
     return false;
   }
 

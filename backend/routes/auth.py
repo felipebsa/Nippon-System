@@ -1,9 +1,10 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Request
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 from models.user import User
 from schemas.user import SchemaRegister, SchemaUserResponse
 from database import get_db
+from login_limit import check_login, clear_login, client_address
 from passlib.context import CryptContext
 from jose import jwt, JWTError
 from dotenv import load_dotenv
@@ -21,6 +22,16 @@ PASSWORD_MIN_LENGTH = 8
 
 pwd_context = CryptContext(schemes=['bcrypt'])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+
+# conferida quando o usuário não existe, para a resposta demorar o mesmo que com um usuário de verdade
+FAKE_HASH = pwd_context.hash("nenhum usuario usa esta senha")
+
+def verify_password(password: str, db_user: User | None) -> bool:
+    try:
+        matches = pwd_context.verify(password, db_user.pass_hash if db_user else FAKE_HASH)
+    except ValueError:  # senha que o bcrypt não aceita, como uma gigante
+        return False
+    return matches and db_user is not None
 
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     try:
@@ -56,11 +67,16 @@ def create_user(user: SchemaRegister, db: Session = Depends(get_db), _=Depends(g
     return {"message": "successful create_user"}
 
 @router.post("/auth/login")
-def acess_user(user: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+def acess_user(request: Request, user: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    if len(user.username) > 254 or "\0" in user.username:  # nenhum usuário é assim; não vira chave na contagem
+        raise HTTPException(status_code=401, detail="Usuário ou senha incorretos.")
+    address = client_address(request)
+    check_login(user.username, address)
     query = select(User).where(User.username==user.username)
     db_user = db.execute(query).scalars().first()
-    if db_user is None or not pwd_context.verify(user.password, db_user.pass_hash):
+    if not verify_password(user.password, db_user):
         raise HTTPException(status_code=401, detail="Usuário ou senha incorretos.")
+    clear_login(user.username, address)
     payload = {
         "user_id": db_user.user_id,
         "username": db_user.username,

@@ -9,6 +9,13 @@
 document.getElementById("admin-username").textContent =
   localStorage.getItem("nippon_username") || "Admin";
 
+// Todo texto que vem da API passa por aqui antes de entrar em um innerHTML:
+// assim um "<" digitado no cadastro aparece como "<", e nunca vira código na página.
+const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+function esc(texto) {
+  return String(texto).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+}
+
 // Headers com token de autenticação
 function authHeaders(comJson = true) {
   const headers = { Authorization: `Bearer ${localStorage.getItem("nippon_token")}` };
@@ -109,9 +116,9 @@ function moldeCardVeiculo(v) {
   return `
     <div class="item-card" data-id="${v.vehicle_id}" onclick="cliqueCardVeiculo(${v.vehicle_id})">
       <div class="item-card-icon"><i class="ti ti-car"></i></div>
-      <h4>${v.model}</h4>
-      <p>${v.plate}</p>
-      <p>${v.kind || "—"}</p>
+      <h4>${esc(v.model)}</h4>
+      <p>${esc(v.plate)}</p>
+      <p>${esc(v.kind || "—")}</p>
       <div class="item-card-footer">${badge}</div>
     </div>
   `;
@@ -214,9 +221,9 @@ function abrirDetalheVeiculo(id) {
 
   document.getElementById("detalhe-titulo").textContent = v.model;
   document.getElementById("detalhe-corpo").innerHTML = `
-    <div class="detalhe-linha"><span class="detalhe-label">Placa</span><span class="detalhe-valor">${v.plate}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Tipo</span><span class="detalhe-valor">${v.kind || "—"}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Cliente</span><span class="detalhe-valor">${cliente ? cliente.name : "—"}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Placa</span><span class="detalhe-valor">${esc(v.plate)}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Tipo</span><span class="detalhe-valor">${esc(v.kind || "—")}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Cliente</span><span class="detalhe-valor">${esc(cliente ? cliente.name : "—")}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Status</span><span class="detalhe-valor">${v.active ? "Ativo" : "Inativo"}</span></div>
     <div class="detalhe-subtitulo">Serviços (${servicosDoVeiculo.length})</div>
     ${
@@ -225,7 +232,7 @@ function abrirDetalheVeiculo(id) {
             .map(
               (s) => `
         <div class="detalhe-lista-item" onclick="fecharModal('modal-detalhe'); cliqueCardServico(${s.service_id})">
-          <span>${s.title}</span>
+          <span>${esc(s.title)}</span>
           ${s.finish ? '<span class="badge badge-done">Concluído</span>' : '<span class="badge badge-pend">Pendente</span>'}
         </div>`
             )
@@ -490,9 +497,9 @@ function moldeCardCliente(c) {
   return `
     <div class="item-card" data-id="${c.client_id}" onclick="cliqueCardCliente(${c.client_id})">
       <div class="item-card-icon"><i class="ti ti-user"></i></div>
-      <h4>${c.name}</h4>
-      <p>${c.cpf}</p>
-      <p>${c.tel || "sem telefone"}</p>
+      <h4>${esc(c.name)}</h4>
+      <p>${esc(c.cpf)}</p>
+      <p>${esc(c.tel || "sem telefone")}</p>
       <div class="item-card-footer">${badge}</div>
     </div>
   `;
@@ -569,10 +576,10 @@ function abrirDetalheCliente(id) {
 
   document.getElementById("detalhe-titulo").textContent = c.name;
   document.getElementById("detalhe-corpo").innerHTML = `
-    <div class="detalhe-linha"><span class="detalhe-label">CPF</span><span class="detalhe-valor">${c.cpf}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Telefone</span><span class="detalhe-valor">${c.tel || "—"}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">E-mail</span><span class="detalhe-valor">${c.email || "—"}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Endereço</span><span class="detalhe-valor">${c.address || "—"}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">CPF</span><span class="detalhe-valor">${esc(c.cpf)}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Telefone</span><span class="detalhe-valor">${esc(c.tel || "—")}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">E-mail</span><span class="detalhe-valor">${esc(c.email || "—")}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Endereço</span><span class="detalhe-valor">${esc(c.address || "—")}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Status</span><span class="detalhe-valor">${c.expired ? "Inativo" : "Ativo"}</span></div>
     <div class="detalhe-subtitulo">Veículos (${veiculosDoCliente.length})</div>
     ${
@@ -581,7 +588,7 @@ function abrirDetalheCliente(id) {
             .map(
               (v) => `
         <div class="detalhe-lista-item" onclick="fecharModal('modal-detalhe'); cliqueCardVeiculo(${v.vehicle_id})">
-          <span>${v.model} · ${v.plate}</span>
+          <span>${esc(v.model)} · ${esc(v.plate)}</span>
           ${v.active ? '<span class="badge badge-ativo">Ativo</span>' : '<span class="badge badge-inativo">Inativo</span>'}
         </div>`
             )
@@ -738,8 +745,8 @@ function moldeCardMaterial(m) {
   return `
     <div class="item-card" data-id="${m.material_id}" onclick="cliqueCardMaterial(${m.material_id})">
       <div class="item-card-icon"><i class="ti ti-package"></i></div>
-      <h4>${m.name}</h4>
-      <p>${m.mark} · ${m.quantity} un.</p>
+      <h4>${esc(m.name)}</h4>
+      <p>${esc(m.mark)} · ${esc(m.quantity)} un.</p>
       <p>R$ ${Number(m.value).toFixed(2)} / un.</p>
       <div class="item-card-footer">${badge}</div>
     </div>
@@ -817,8 +824,8 @@ function abrirDetalheMaterial(id) {
 
   document.getElementById("detalhe-titulo").textContent = m.name;
   document.getElementById("detalhe-corpo").innerHTML = `
-    <div class="detalhe-linha"><span class="detalhe-label">Marca</span><span class="detalhe-valor">${m.mark}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Quantidade em estoque</span><span class="detalhe-valor">${m.quantity} un.</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Marca</span><span class="detalhe-valor">${esc(m.mark)}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Quantidade em estoque</span><span class="detalhe-valor">${esc(m.quantity)} un.</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Valor unitário</span><span class="detalhe-valor">R$ ${Number(m.value).toFixed(2)}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Valor total em estoque</span><span class="detalhe-valor">R$ ${Number(m.total_value ?? m.value * m.quantity).toFixed(2)}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Validade</span><span class="detalhe-valor">${dataFmt}</span></div>
@@ -1052,8 +1059,8 @@ function moldeCardServico(s) {
   return `
     <div class="item-card" data-id="${s.service_id}" onclick="cliqueCardServico(${s.service_id})">
       <div class="item-card-icon"><i class="ti ti-tool"></i></div>
-      <h4>${s.title}</h4>
-      <p>${nomeVeiculoServico(s.vehicle_id)}</p>
+      <h4>${esc(s.title)}</h4>
+      <p>${esc(nomeVeiculoServico(s.vehicle_id))}</p>
       <p>Entrega: ${dataFmt} · ${valorFmt}</p>
       <div class="item-card-footer">${badge}</div>
     </div>
@@ -1133,13 +1140,13 @@ function abrirDetalheServico(id) {
 
   document.getElementById("detalhe-titulo").textContent = s.title;
   document.getElementById("detalhe-corpo").innerHTML = `
-    <div class="detalhe-linha"><span class="detalhe-label">Veículo</span><span class="detalhe-valor">${nomeVeiculoServico(s.vehicle_id)}</span></div>
-    <div class="detalhe-linha"><span class="detalhe-label">Tipo</span><span class="detalhe-valor">${s.kind}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Veículo</span><span class="detalhe-valor">${esc(nomeVeiculoServico(s.vehicle_id))}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">Tipo</span><span class="detalhe-valor">${esc(s.kind)}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Valor</span><span class="detalhe-valor">${valorFmt}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Data prevista</span><span class="detalhe-valor">${dataFmt}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Status</span><span class="detalhe-valor">${s.finish ? "Concluído" : "Pendente"}</span></div>
     <div class="detalhe-subtitulo">Descrição</div>
-    <p style="font-size: 13px; color: var(--text-primario); line-height: 1.5;">${s.desc}</p>
+    <p style="font-size: 13px; color: var(--text-primario); line-height: 1.5;">${esc(s.desc)}</p>
   `;
   document.getElementById("detalhe-footer").innerHTML = `
     <button class="btn-outline" onclick="fecharModal('modal-detalhe')">Fechar</button>
@@ -1291,9 +1298,9 @@ function renderizarTabelaStatus() {
       const dataFmt = s.date_release ? new Date(s.date_release).toLocaleDateString("pt-BR") : "—";
       return `
         <tr>
-          <td>${s.title}</td>
-          <td>${s.kind}</td>
-          <td>${nomeVeiculoServico(s.vehicle_id)}</td>
+          <td>${esc(s.title)}</td>
+          <td>${esc(s.kind)}</td>
+          <td>${esc(nomeVeiculoServico(s.vehicle_id))}</td>
           <td>${dataFmt}</td>
           <td>${badge}</td>
         </tr>
@@ -1520,7 +1527,7 @@ function renderizarMesCalendario() {
                   onmouseenter="mostrarTooltipCal(event, ${s.service_id})"
                   onmousemove="posicionarTooltipCal(event)"
                   onmouseleave="esconderTooltipCal()"
-                  onclick="abrirDetalheServico(${s.service_id})">${iniciaisCliente(cliente)}</div>`;
+                  onclick="abrirDetalheServico(${s.service_id})">${esc(iniciaisCliente(cliente))}</div>`;
       })
       .join("");
 
@@ -1787,7 +1794,7 @@ function moldeRanking(lista, elId, mensagemVazio) {
       ([nome, valor], i) => `
       <div class="fin-rank-item">
         <span class="fin-rank-pos">${i + 1}</span>
-        <span class="fin-rank-nome">${nome}</span>
+        <span class="fin-rank-nome">${esc(nome)}</span>
         <span class="fin-rank-valor">${formatarMoeda(valor)}</span>
       </div>`
     )
@@ -1816,7 +1823,7 @@ function moldeCardDespesa(d) {
   return `
     <div class="item-card" data-id="${d.expense_id}" onclick="cliqueCardDespesa(${d.expense_id})">
       <div class="item-card-icon"><i class="ti ti-receipt-2"></i></div>
-      <h4>${d.name}</h4>
+      <h4>${esc(d.name)}</h4>
       <p>${formatarMoeda(d.value)}</p>
       <p>${dataFmt}</p>
       <div class="item-card-footer">${badge}</div>
