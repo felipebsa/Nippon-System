@@ -68,10 +68,14 @@ nippon-system/
 │   │   ├── versions/        # scripts de migration
 │   │   ├── env.py           # ligado ao Base.metadata e ao DATABASE_URL
 │   │   └── script.py.mako
+│   ├── tests/               # pytest
 │   ├── alembic.ini
 │   ├── database.py
+│   ├── login_limit.py       # limite de tentativas de senha
 │   ├── main.py
-│   └── requirements.txt
+│   ├── pytest.ini
+│   ├── requirements.txt
+│   └── requirements-dev.txt
 ├── frontend/
 │   ├── css/
 │   │   ├── site.css         # site público
@@ -136,6 +140,24 @@ Frontend: abra `frontend/index.html` com o Live Server na porta **5500** (lembre
 
 > **Nota:** neste repositório, `index.html` e `central.html` ficam direto em `frontend/` (igual ao que vai pra Netlify). Se você mover os dois pra uma subpasta (ex.: `frontend/templates/`) pra testar, ajuste os caminhos relativos de `css/`, `js/` e `img/` nos dois arquivos (vão precisar de um `../` a mais).
 
+## Testes automatizados
+
+Os testes apagam e recriam todas as tabelas, então precisam de um banco PostgreSQL só deles. Crie um vazio e coloque o endereço em `backend/.env.test`:
+
+```text
+DATABASE_URL_TEST=postgresql://postgres:SUA_SENHA@localhost:5432/nippon_test
+```
+
+Por segurança, eles só rodam em um banco local com nome terminado em `_test`, e nunca usam o `DATABASE_URL` do `.env`.
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest
+```
+
+Eles cobrem login e token, o limite de tentativas de senha, a exigência de login em todas as rotas e as regras de clientes, veículos, serviços, estoque e despesas.
+
 ## Migrations do banco
 
 As mudanças no schema são feitas com o [Alembic](https://alembic.sqlalchemy.org). Todos os comandos rodam a partir de `backend/` e usam o banco que estiver em `DATABASE_URL` no `.env`.
@@ -174,6 +196,8 @@ Depois faça o commit da mudança no modelo junto com o arquivo da migration.
 |--------|-------|-------------|
 | POST | `/auth/register` | Cadastra um novo administrador. **Exige um token válido**: não existe cadastro público, e a primeira conta é criada direto no banco. |
 | POST | `/auth/login` | Autentica e devolve o token JWT (form-data do OAuth2) |
+
+Depois de 10 tentativas de login no mesmo usuário, vindas do mesmo endereço em 15 minutos, a API responde `429` e diz quanto falta para tentar de novo. A senha certa recomeça a contagem. A contagem fica na memória, então zera quando o servidor reinicia.
 
 ### Clientes
 | Método | Rota | Descrição |
