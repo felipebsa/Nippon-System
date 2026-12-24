@@ -75,7 +75,8 @@ nippon-system/
 │   │   ├── site.js          # public site
 │   │   ├── pintura.js       # WebGL car paint
 │   │   ├── script.js        # login, session and theme
-│   │   └── central.js       # admin area
+│   │   ├── central.js       # admin area
+│   │   └── efeitos.js       # admin area visual effects
 │   ├── fonts/
 │   ├── img/
 │   ├── lib/                 # GSAP and Lenis
