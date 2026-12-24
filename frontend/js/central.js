@@ -1816,7 +1816,7 @@ function renderizarRankings() {
 
 function moldeCardDespesa(d) {
   const badge =
-    d.origin === "automatica"
+    d.origin === "automatica" || d.origin === "automatic" // as despesas antigas foram salvas como "automatic"
       ? '<span class="badge badge-inativo">Automática</span>'
       : '<span class="badge badge-ativo">Manual</span>';
   const dataFmt = new Date(d.date).toLocaleDateString("pt-BR");

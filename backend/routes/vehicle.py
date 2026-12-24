@@ -69,12 +69,12 @@ def update_vehicle(id: int, vehicle: SchemaVehicleUpdate, db: Session=Depends(ge
     db_vehicle = db.execute(query).scalars().first()
     if db_vehicle is None:
         raise HTTPException(status_code=404, detail="veículo não encontrado.")
-    db_vehicle.model = vehicle.model
-    db_vehicle.plate = vehicle.plate
-    db_vehicle.kind = vehicle.kind
     plate_query = select(Vehicle).where(Vehicle.plate == vehicle.plate, Vehicle.vehicle_id != id)
     if db.execute(plate_query).scalars().first() is not None:
         raise HTTPException(status_code=409, detail="Já existe outro veículo cadastrado com essa placa.")
+    db_vehicle.model = vehicle.model
+    db_vehicle.plate = vehicle.plate
+    db_vehicle.kind = vehicle.kind
     db.commit()
     return {"message": "successful update_vehicle"}
 
