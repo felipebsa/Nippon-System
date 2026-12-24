@@ -498,7 +498,7 @@ function moldeCardCliente(c) {
     <div class="item-card" data-id="${c.client_id}" onclick="cliqueCardCliente(${c.client_id})">
       <div class="item-card-icon"><i class="ti ti-user"></i></div>
       <h4>${esc(c.name)}</h4>
-      <p>${esc(c.cpf)}</p>
+      <p>${esc(c.cpf || "sem CPF")}</p>
       <p>${esc(c.tel || "sem telefone")}</p>
       <div class="item-card-footer">${badge}</div>
     </div>
@@ -509,7 +509,7 @@ function renderizarClientes() {
   const busca = document.getElementById("c-busca").value.toLowerCase();
 
   let lista = todosClientesLista.filter((c) => {
-    const bateBusca = c.name.toLowerCase().includes(busca) || c.cpf.includes(busca);
+    const bateBusca = c.name.toLowerCase().includes(busca) || (c.cpf || "").includes(busca);
     const bateStatus =
       filtroAtivoCliente === "todos" ||
       (filtroAtivoCliente === "ativos" && !c.expired) ||
@@ -576,7 +576,7 @@ function abrirDetalheCliente(id) {
 
   document.getElementById("detalhe-titulo").textContent = c.name;
   document.getElementById("detalhe-corpo").innerHTML = `
-    <div class="detalhe-linha"><span class="detalhe-label">CPF</span><span class="detalhe-valor">${esc(c.cpf)}</span></div>
+    <div class="detalhe-linha"><span class="detalhe-label">CPF</span><span class="detalhe-valor">${esc(c.cpf || "—")}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Telefone</span><span class="detalhe-valor">${esc(c.tel || "—")}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">E-mail</span><span class="detalhe-valor">${esc(c.email || "—")}</span></div>
     <div class="detalhe-linha"><span class="detalhe-label">Endereço</span><span class="detalhe-valor">${esc(c.address || "—")}</span></div>
@@ -645,7 +645,7 @@ function abrirModalEditarCliente(id) {
   document.getElementById("c-error").classList.remove("show");
   document.getElementById("c-id").value = c.client_id;
   document.getElementById("c-name").value = c.name;
-  document.getElementById("c-cpf").value = mascararCPF(c.cpf);
+  document.getElementById("c-cpf").value = c.cpf ? mascararCPF(c.cpf) : "";
   document.getElementById("c-address").value = c.address || "";
   document.getElementById("c-cep").value = c.cep ? mascararCEP(c.cep) : "";
   document.getElementById("c-tel").value = c.tel ? mascararTelefone(c.tel) : "";
