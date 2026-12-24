@@ -1,18 +1,16 @@
 # Nippon Detail & Custom — Management System
 
+[Português](README.pt-BR.md)
+
 A management system built for an automotive detailing business, covering client and vehicle management, service tracking, inventory control, financial overview, and a public-facing site with an instant-quote form.
 
-🔗 **Site:** [nippon-detail.netlify.app](https://nippon-detail.netlify.app/index.html)
-
----
+**Site:** [nippon-detail.netlify.app](https://nippon-detail.netlify.app/index.html)
 
 ## About
 
 Nippon Detail & Custom is a system built to manage the day-to-day operations of an automotive detailing shop. It allows registering clients and their vehicles, tracking services performed, managing materials and purchases, viewing delivery deadlines on a calendar, and monitoring revenue vs. expenses — plus a public site where prospective clients can request a quote pre-filled straight into WhatsApp.
 
 **Development notes:** the backend (models, schemas, routes, auth, database) was built entirely by me. The frontend (HTML/CSS/JS) was built with AI assistance (Claude), based on my own layout references, business requirements, and design decisions.
-
----
 
 ## Features
 
@@ -26,8 +24,6 @@ Nippon Detail & Custom is a system built to manage the day-to-day operations of 
 - Delivery Calendar
 - WhatsApp Quote Form
 - Dark / Light Theme
-
----
 
 ## Project Structure
 
@@ -86,8 +82,6 @@ nippon-system/
 └── README.md
 ```
 
----
-
 ## Deployment
 
 The app runs split across two platforms, connected only through the API's public URL:
@@ -97,8 +91,6 @@ The app runs split across two platforms, connected only through the API's public
 - **CORS**: `allow_origins` in `main.py` is scoped to the Netlify domain instead of `"*"`, since the API is now reachable from the public internet.
 - The first (and only) admin account is seeded directly into the production database via `psql` — there's no public registration endpoint to bootstrap from (see [Auth](#auth) below).
 - **Schema changes** go through Alembic migrations (see [Database Migrations](#database-migrations)), so columns can be added or changed without resetting the production database.
-
----
 
 ## Installation (local development)
 
@@ -134,8 +126,6 @@ Frontend: open `frontend/index.html` with Live Server on port **5500** (remember
 
 > **Note:** in this repository, `index.html` and `central.html` live directly inside `frontend/` (matching what's deployed to Netlify). If you move them into a subfolder (e.g. `frontend/templates/`) for local testing, update the relative paths to `css/`, `js/`, and `img/` in both files accordingly (they'd need an extra `../`).
 
----
-
 ## Database Migrations
 
 Schema changes are managed with [Alembic](https://alembic.sqlalchemy.org). All commands run from `backend/` and connect to whatever `DATABASE_URL` points to in `.env`.
@@ -166,8 +156,6 @@ Then commit the model change together with the migration file.
 - Autogenerate doesn't detect column renames (it sees a drop + add, which loses data). Always review the generated file.
 - Adding a `nullable=False` column to a table that already has rows fails unless it has a `server_default`.
 - To run migrations against production from a local machine, use the Postgres service's **public** URL (`DATABASE_PUBLIC_URL` in Railway) as `DATABASE_URL` in `.env`. The internal `postgres.railway.internal` host only resolves inside Railway's private network.
-
----
 
 ## API Endpoints
 
@@ -237,8 +225,6 @@ Then commit the model change together with the migration file.
 ### Error Handling
 
 All routes return a `404` with a specific `detail` message when a referenced record (client, vehicle, service, material, expense) doesn't exist. Creating or updating a `Client` with a `cpf` or `email` already registered to another client, or a `Vehicle` with a duplicate `plate`, returns a `409 Conflict` with a specific `detail` message instead of a raw database error. For clients, `cpf` and `email` are optional and only checked when provided.
-
----
 
 ## Data Models
 
@@ -312,23 +298,17 @@ There is no public registration flow — the first (and, for now, only) account 
 | date | DateTime | When the expense occurred |
 | origin | String | `"manual"` (entered by hand) or `"automatica"` (auto-created on material restock) |
 
----
-
 ## Data Integrity
 
 - **Deleting** a client or vehicle cascades automatically via SQLAlchemy `relationship(cascade="all, delete-orphan")` — deleting a client removes its vehicles, which in turn removes their services.
 - **Deactivating** a client (`expired=true`) manually deactivates their vehicles and marks their pending services as finished (to preserve historical/financial records instead of deleting them).
 - **Expense `origin` is write-once**: it's set exactly once at creation (by which route created the record) and is absent from both the create and update request schemas, so it can never be spoofed or edited afterward from the API surface.
 
----
-
 ## Frontend Overview
 
 - **Public site** (`index.html`, `css/site.css`, `js/site.js`): scroll-driven landing page. The opening scene is a car hood drawn in WebGL (`js/pintura.js`) that goes through washing, polishing and coating as the page scrolls, followed by services and prices, a foam/finished photo comparison and the quote form. "Pedir orçamento" first asks whether the customer brings the car or wants it picked up (the address is only required for pick-up), then builds a pre-filled WhatsApp message; nothing is saved to the database. Uses GSAP and Lenis from `lib/`, with no build step, and respects `prefers-reduced-motion`. "Acesso da equipe" in the footer opens the login for the shop's admin account.
 - **Admin area** (`central.html`): single-page app with a sidebar (Dashboard, Clients, Vehicles, Services, Status, Materials, Financial, Calendar) — views are swapped via JavaScript without page reloads. Includes CRUD for all entities, an edit/delete selection mode, detail modals, dashboard stats, a monthly/yearly delivery calendar (color-coded per client, hover preview, click-through to the service), an initial loading overlay, and disabled/spinner state on save buttons to prevent duplicate submissions. Clicking the sidebar logo returns to the public site. Has a light/dark theme toggle.
 - **Financial view**: month/year selector with revenue, expense, and profit summary cards; a Chart.js bar chart comparing revenue vs. expenses over the last 6 months (styled from the active theme's CSS variables); rankings of the biggest expenses and the highest-earning service types (all-time, not scoped to the selected month); and full CRUD for expenses using the same card-grid pattern as the rest of the admin area. All calculations run client-side over data already fetched (no dedicated reporting endpoints) — a deliberate trade-off, fine at this shop's scale, though a larger system would push the aggregation into SQL instead.
-
----
 
 ## Tech Stack
 
@@ -350,8 +330,6 @@ There is no public registration flow — the first (and, for now, only) account 
 - [Railway](https://railway.com) (backend + PostgreSQL)
 - [Netlify](https://netlify.com) (static frontend)
 
----
-
 ## Status
 
-✅ **Live and feature-complete.** Client/vehicle/service/material management, delivery calendar, light/dark theme, a WhatsApp-based public quote form, and a full financial overview (manual + auto-generated expenses, revenue tracking, rankings) are all built, deployed, and working on PostgreSQL in production.
+**Live and feature-complete.** Client/vehicle/service/material management, delivery calendar, light/dark theme, a WhatsApp-based public quote form, and a full financial overview (manual + auto-generated expenses, revenue tracking, rankings) are all built, deployed, and working on PostgreSQL in production.
