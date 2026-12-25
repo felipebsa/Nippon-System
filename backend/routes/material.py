@@ -99,7 +99,7 @@ def update_stock_material(id: int, material: SchemaMaterialStock, db: Session=De
             name = db_material.name,
             value = (material.quantity - db_material_past) * db_material.value,
             date = datetime.now(),
-            origin = "automatic"
+            origin = "automatica"
         )
         db.add(db_expense)
     db.commit()

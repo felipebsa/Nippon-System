@@ -68,10 +68,14 @@ nippon-system/
 │   │   ├── versions/        # migration scripts
 │   │   ├── env.py           # wired to Base.metadata and DATABASE_URL
 │   │   └── script.py.mako
+│   ├── tests/               # pytest
 │   ├── alembic.ini
 │   ├── database.py
+│   ├── login_limit.py       # password attempt limit
 │   ├── main.py
-│   └── requirements.txt
+│   ├── pytest.ini
+│   ├── requirements.txt
+│   └── requirements-dev.txt
 ├── frontend/
 │   ├── css/
 │   │   ├── site.css         # public site
@@ -136,6 +140,24 @@ Frontend: open `frontend/index.html` with Live Server on port **5500** (remember
 
 > **Note:** in this repository, `index.html` and `central.html` live directly inside `frontend/` (matching what's deployed to Netlify). If you move them into a subfolder (e.g. `frontend/templates/`) for local testing, update the relative paths to `css/`, `js/`, and `img/` in both files accordingly (they'd need an extra `../`).
 
+## Automated Tests
+
+The tests delete and recreate every table, so they need their own PostgreSQL database. Create an empty one and set its address in `backend/.env.test`:
+
+```text
+DATABASE_URL_TEST=postgresql://postgres:YOUR_PASSWORD@localhost:5432/nippon_test
+```
+
+As a safeguard, they only run on a local database whose name ends in `_test`, and they never use the `DATABASE_URL` from `.env`.
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest
+```
+
+They cover login and tokens, the password attempt limit, the login requirement on every route, and the rules for clients, vehicles, services, stock and expenses.
+
 ## Database Migrations
 
 Schema changes are managed with [Alembic](https://alembic.sqlalchemy.org). All commands run from `backend/` and connect to whatever `DATABASE_URL` points to in `.env`.
@@ -174,6 +196,8 @@ Then commit the model change together with the migration file.
 |--------|-------|-------------|
 | POST | `/auth/register` | Register a new admin user. **Requires an existing valid token** — there's no public sign-up; the first account is seeded directly in the database. |
 | POST | `/auth/login` | Authenticate and receive JWT token (OAuth2 form-data) |
+
+After 10 login attempts for the same username from the same address within 15 minutes, the API answers `429` and says how long to wait. The correct password restarts the count. The count is kept in memory, so it resets when the server restarts.
 
 ### Clients
 | Method | Route | Description |
